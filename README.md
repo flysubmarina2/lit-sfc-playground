@@ -5,7 +5,7 @@ Create Lit web components in `.lit` files that keep the HTML template, TypeScrip
 ## Run locally
 
 ```sh
-npm ci
+npm install
 npm run dev
 ```
 
