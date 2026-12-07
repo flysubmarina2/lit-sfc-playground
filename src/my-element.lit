@@ -1,0 +1,31 @@
+<template>
+	<h1 @click="{{handleClick}}" class="test">Hello, {{ name }} {{counter}}</h1>
+	<directive-demo></directive-demo>
+	<directive-demo-two></directive-demo-two>
+</template>
+
+<style>
+
+:host{
+	color: red
+}
+</style>
+
+<script>
+import { LitElement } from "lit";
+import { customElement, property, state } from "lit/decorators.js";
+import './directive-demo.lit'
+import './directive-demo-two'
+
+@customElement("my-element")
+export class MyElement extends LitElement {
+	@property() name = "World";
+
+	@state()
+	counter = 0
+
+	handleClick(){
+		this.counter ++
+	}
+}
+</script>

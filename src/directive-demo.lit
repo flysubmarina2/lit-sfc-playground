@@ -1,0 +1,55 @@
+<template>
+	<section>
+		<h2>Template directives</h2>
+		<button type="button" @click="{{ toggleList }}" aria-expanded="{{ showList }}">
+			{{ toggleLabel }}
+		</button>
+
+		<div v-if="showList">
+			<h3>Lit components</h3>
+			<div role="list">
+				<directive-demo-item
+					v-for="item in items"
+					.label="{{ item }}"
+					@click="{{ handleClick }}"
+					role="listitem"
+				></directive-demo-item>
+			</div>
+		</div>
+	</section>
+</template>
+
+<script>
+import { LitElement } from "lit";
+import { customElement, state } from "lit/decorators.js";
+import "./directive-demo-item.lit";
+
+@customElement("directive-demo")
+export class DirectiveDemo extends LitElement {
+	@state() showList = true;
+	@state() items = ["Template", "Script", "Style"];
+
+	get toggleLabel() {
+		return this.showList ? "Hide list" : "Show list";
+	}
+
+	private toggleList(event: Event) {
+		this.showList = !this.showList;
+	}
+
+	private handleClick() {
+		this.items = [...this.items, "new element"];
+	}
+}
+</script>
+
+<style>
+	:host {
+		display: block;
+		color: black;
+	}
+	directive-demo-item {
+		display: list-item;
+		margin-inline-start: 2.5rem;
+	}
+</style>
